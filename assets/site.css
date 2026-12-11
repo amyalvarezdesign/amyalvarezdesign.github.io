@@ -1742,3 +1742,6 @@ nav .me .melogo{height:38px;width:auto;display:block}
 .spec-rows dd a[download]::after{content:"↓"}
 .spec-rows dd a:hover::after{opacity:1;transform:translate(2px,-2px)}
 .spec-rows dd a[download]:hover::after{transform:translateY(2px)}
+/* v16.26: hovered work card sits above the next card while its info card slides down */
+.vc{z-index:1;transition:z-index 0s .7s}
+.vc:hover,.vc:focus-visible,.vc:focus-within{z-index:8;transition-delay:0s}
