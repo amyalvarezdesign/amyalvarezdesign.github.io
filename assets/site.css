@@ -1749,3 +1749,9 @@ nav .me .melogo{height:38px;width:auto;display:block}
 @media (min-width:761px){.wa{max-width:min(100%,calc(1.5*(100svh - 170px) + 56px));margin-inline:auto}}
 /* v16.28: gentler slide on hover, so the info card barely reaches the next card */
 .vc:hover .vel,.vc:focus-visible .vel{transform:translateY(18%)}
+/* v16.29: floating back-to-top arrow */
+.totop{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:60;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#EEEDF3;background:rgba(34,48,74,.55);border:1px solid rgba(238,237,243,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 24px -12px rgba(0,0,0,.8);opacity:0;translate:0 12px;pointer-events:none;transition:opacity .4s,translate .4s,background .3s,border-color .3s}
+.totop.on{opacity:1;translate:0 0;pointer-events:auto}
+.totop:hover,.totop:focus-visible{background:rgba(34,48,74,.85);border-color:rgba(238,237,243,.7)}
+.totop .ic{width:18px;height:18px;fill:currentColor;rotate:-90deg}
+@media (max-width:760px){.totop{width:40px;height:40px}}

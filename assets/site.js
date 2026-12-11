@@ -226,3 +226,9 @@ if(mode==="a")chs.forEach((c,i)=>{const n=chs[i+1]||chs[0],nl=links.find(l=>l.da
 if(mode==="b"){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(e.target.dataset.ch)}),{rootMargin:"-45% 0px -50% 0px"});chs.forEach(c=>io.observe(c))}
 if(mode==="a")chs.forEach(c=>{const secs=[...c.querySelectorAll(".sec")],rest=secs.slice(1);if(!rest.length)return;rest.forEach(s=>s.classList.add("ktmore"));const b=document.createElement("button");b.type="button";b.className="ktshow";b.innerHTML='<span class="type">'+(ES?"Ver el resto de la campaña":"See the rest of this campaign")+' · '+rest.length+(ES?" archivos":" files")+'</span><b>+</b>';b.onclick=()=>{c.classList.add("open");b.remove();refresh()};secs[0].after(b)});
 const h=location.hash.slice(1);if(chs.some(c=>c.dataset.ch===h))setTimeout(()=>open(h,true),300);})();
+
+/* v16.29: floating back-to-top arrow */
+(()=>{const b=document.createElement("button");b.type="button";b.className="totop";b.setAttribute("aria-label",ES?"Volver arriba":"Back to top");
+b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#ia"/></svg>';document.body.appendChild(b);
+const up=()=>b.classList.toggle("on",scrollY>innerHeight*.8);addEventListener("scroll",up,{passive:true});up();
+b.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}))})();
