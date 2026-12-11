@@ -1745,3 +1745,5 @@ nav .me .melogo{height:38px;width:auto;display:block}
 /* v16.26: hovered work card sits above the next card while its info card slides down */
 .vc{z-index:1;transition:z-index 0s .7s}
 .vc:hover,.vc:focus-visible,.vc:focus-within{z-index:8;transition-delay:0s}
+/* v16.27: work cards fit the screen (a whole card is visible at once) */
+@media (min-width:761px){.wa{max-width:min(100%,calc(1.5*(100svh - 170px) + 56px));margin-inline:auto}}
