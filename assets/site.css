@@ -1886,3 +1886,30 @@ html.intro-on .h17-wheel{animation-delay:2.6s}
 .ptitle .back,.ptitle .pmeta,.ptitle .pmeta span{color:#C9CEDC!important;text-shadow:none!important}
 .ptitle .back:hover{color:#fff!important}
 html.intro-on .preload{z-index:2147483000}
+
+/* v17.3: her wordmark in the hero and on the intro, a shorter intro, the wheel enters turning the same way it spins, the home "Projects" heading */
+.h17-wm{line-height:0}
+.h17-wm img{display:block;width:clamp(280px,52vw,820px);height:auto;animation:h17wm 1.3s cubic-bezier(.2,.75,.15,1) both}
+@keyframes h17wm{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(30px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+.hero17{cursor:pointer}
+.hero17 .h17-btns{cursor:auto}
+.intro-name{line-height:0}
+.intro-name img{display:block;width:clamp(200px,34vw,520px);height:auto;opacity:0;animation:h17wm .7s .3s cubic-bezier(.2,.75,.15,1) forwards}
+html.intro-on .preload{animation:introOut .6s 1.05s cubic-bezier(.7,0,.2,1) forwards}
+.intro-star{animation:introDraw .8s .05s cubic-bezier(.45,0,.2,1) forwards}
+html.intro-on .h17-wm img{animation-delay:1.25s}
+html.intro-on .h17-role{animation-delay:1.55s}
+html.intro-on .h17-btns{animation-delay:1.7s}
+html.intro-on .h17-wheel{animation-delay:1.15s}
+@keyframes h17wheel{from{opacity:0;transform:scale(.9) rotate(20deg)}to{opacity:1;transform:none}}
+.files-h{margin:0 0 clamp(18px,3vw,34px);font-size:clamp(40px,6vw,76px);line-height:1;color:#F2F1F6}
+@media (prefers-reduced-motion:reduce){.h17-wm img,.intro-name img{animation:none;opacity:1}}
+.nf404{cursor:auto;min-height:100svh;display:grid;place-items:center;text-align:center}
+.nf-in{display:flex;flex-direction:column;align-items:center}
+.nf-star{width:64px;height:auto;fill:none;stroke:#F2F1F6;stroke-width:12;stroke-linecap:round;filter:drop-shadow(0 0 14px rgba(210,220,255,.35));animation:h17fade 1s both}
+.nf-code{margin:18px 0 0;font:500 14px/1 "IBM Plex Mono",monospace;letter-spacing:.3em;color:#9AA1B5;animation:h17fade 1s .1s both}
+.nf-t{margin:14px 0 0;font-size:clamp(40px,6.4vw,88px);line-height:1;color:#F2F1F6;max-width:14ch;animation:h17fade 1s .2s both}
+.nf404 .h17-role{margin-left:auto;margin-right:auto}
+.nf404 .h17-btns{justify-content:center}
+.files .files-h+.dossier{margin-top:0!important;padding-top:0!important}
+.files .files-h{margin-bottom:calc(clamp(18px,3vw,34px) - 144px)}@media (max-width:760px){.files .files-h{margin-bottom:0}}

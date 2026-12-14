@@ -232,3 +232,6 @@ const h=location.hash.slice(1);if(chs.some(c=>c.dataset.ch===h))setTimeout(()=>o
 b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#ia"/></svg>';document.body.appendChild(b);
 const up=()=>b.classList.toggle("on",scrollY>innerHeight*.8);addEventListener("scroll",up,{passive:true});up();
 b.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}))})();
+
+/* v17.3: a click anywhere on the hero (outside its buttons) opens About */
+(function(){var h=document.querySelector(".hero17:not(.nf404)");if(!h)return;h.addEventListener("click",function(e){if(e.target.closest("a,button,input"))return;location.href="about.html";});})();

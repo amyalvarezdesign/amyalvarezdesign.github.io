@@ -68,7 +68,7 @@ document.querySelectorAll("[data-zoe]").forEach(z=>{if(!shown(z))return;
  z.addEventListener("mouseenter",()=>tl.forEach(t=>g.to(t,{timeScale:2,duration:.8})));
  z.addEventListener("mouseleave",()=>tl.forEach(t=>g.to(t,{timeScale:1,duration:.9})));
  ScrollTrigger.create({trigger:z,start:"top bottom",end:"bottom top",onToggle:s=>tl.forEach(t=>s.isActive?t.play():t.pause())});
- if(!z.closest(".hero"))g.from(z,{scale:.86,rotation:-25,autoAlpha:0,duration:1.6,ease:"power3.out",scrollTrigger:{trigger:z,start:"top 85%",once:true}});
+ if(!z.closest(".hero"))g.from(z,{scale:.86,rotation:25,autoAlpha:0,duration:1.6,ease:"power3.out",scrollTrigger:{trigger:z,start:"top 85%",once:true}});
 });
 
 /* B: fairy ring. Pinned; ground, back ring, glow and front ring scale at different rates,
