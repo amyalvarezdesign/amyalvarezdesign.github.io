@@ -2014,3 +2014,8 @@ html.intro-on .h17-wheel{animation-delay:2.85s}
 html.intro-on .h17-wm img{animation-delay:3.1s}
 html.intro-on .h17-role{animation-delay:3.4s}
 html.intro-on .h17-btns{animation-delay:3.55s}
+/* v17.9: experience cards use the same vellum paper as the side card instead of cream */
+.ab-exp .job{background-color:rgba(226,224,232,.58)!important;background-image:linear-gradient(rgba(238,237,243,.72),rgba(238,237,243,.72)),url(../img/tx-vellum.webp)!important;background-size:cover,cover!important}
+.ab-exp .job:nth-child(2){background-position:0 0,0 40%!important}
+.ab-exp .job:nth-child(3){background-position:0 0,0 80%!important}
+.ab-exp .job:nth-child(4){background-position:0 0,0 100%!important}
