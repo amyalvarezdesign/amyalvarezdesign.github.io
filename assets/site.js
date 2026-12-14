@@ -135,37 +135,7 @@ if(add&&cart)add.addEventListener("click",()=>{const c=cart.querySelector("[data
 document.querySelectorAll(".ui-pages").forEach(n=>n.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!/^\d$/.test(b.textContent))return;n.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))}));
 }
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const m=b.parentElement.querySelector("[data-mail]").textContent;try{await navigator.clipboard.writeText(m);b.textContent=ES?"Copiado":"Copied"}catch(e){b.textContent=ES?"Selecciona para copiar":"Select to copy"}setTimeout(()=>b.textContent=ES?"Copiar":"Copy",2200)}));
-/* v14: white glowing cursor with a short light trail */
-(()=>{if(!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-const c=document.createElement("canvas");c.className="gcur";c.setAttribute("aria-hidden","true");document.body.appendChild(c);
-document.documentElement.classList.add("glowcur");
-/* modal dialogs live in the top layer, above everything: carry the glow into whichever one is open */
-const home=()=>{const d=[...document.querySelectorAll("dialog[open]")].pop();(d||document.body).appendChild(c)};
-new MutationObserver(home).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
-const x=c.getContext("2d");let W,H,dpr=Math.min(2,devicePixelRatio||1);
-const fit=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener("resize",fit);
-let mx=-99,my=-99,px=-99,py=-99,on=false,hov=0,hs=0,down=0;const tr=[];
-addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;on=e.target.tagName!=="IFRAME";
- hov=e.target.closest&&e.target.closest("a,button,[role=button],label,summary,.zoom,img.zoom,[data-concept],.ring-pin,[data-book] .leaf")?1:0},{passive:true});
-document.addEventListener("pointerleave",()=>on=false);addEventListener("blur",()=>on=false);document.addEventListener("mouseout",e=>{if(!e.relatedTarget)on=false});
-addEventListener("pointerdown",()=>down=1);addEventListener("pointerup",()=>down=0);
-const tick=()=>{x.clearRect(0,0,W,H);
- if(on){px+=(mx-px)*.35;py+=(my-py)*.35;if(px<-90){px=mx;py=my}
-  tr.unshift({x:px,y:py});}
- if(tr.length>18)tr.length=18;
- hs+=((hov?1:0)-hs)*.18;
- x.globalCompositeOperation="lighter";x.lineCap="round";
- for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i],k=1-i/tr.length;
-  x.strokeStyle=`rgba(225,232,255,${.38*k*k})`;x.lineWidth=7*k+.5;x.shadowColor="rgba(200,215,255,.9)";x.shadowBlur=12*k;
-  x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}
- if(!on&&tr.length)tr.pop();
- if(on){const r=7+hs*9-down*2;x.shadowBlur=0;x.globalCompositeOperation="source-over";
-  const g=x.createRadialGradient(px,py,0,px,py,r*3.4);g.addColorStop(0,"rgba(255,255,255,.55)");g.addColorStop(.35,"rgba(214,224,255,.22)");g.addColorStop(1,"rgba(214,224,255,0)");
-  x.fillStyle=g;x.beginPath();x.arc(px,py,r*3.4,0,7);x.fill();
-  x.beginPath();x.arc(px,py,r,0,7);x.fillStyle=hs>.5?"rgba(255,255,255,.18)":"#fff";x.fill();
-  x.lineWidth=1.2;x.strokeStyle="rgba(20,24,40,.35)";x.stroke();
-  if(hs>.05){x.lineWidth=1.4;x.strokeStyle=`rgba(255,255,255,${hs})`;x.beginPath();x.arc(px,py,r,0,7);x.stroke()}}
- requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
+/* v17: the glowing cursor was removed (normal cursor) */
 /* v14 packaging viewer: product tabs, mockup / dieline switch, pouch flip */
 document.querySelectorAll("[data-pk]").forEach(pk=>{
  pk.querySelectorAll(".pk-tabs [data-i]").forEach(t=>t.addEventListener("click",()=>{
