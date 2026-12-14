@@ -236,7 +236,4 @@ b.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-red
 /* v17.3: a click anywhere on the hero (outside its buttons) opens About */
 (function(){var h=document.querySelector(".hero17:not(.nf404)");if(!h)return;h.addEventListener("click",function(e){if(e.target.closest("a,button,input"))return;location.href="about.html";});})();
 
-/* v17.4 TEMPORARY: intro options switcher (remove once Amy picks) */
-(function(){if(!document.querySelector(".hero17:not(.nf404)"))return;var cur=document.documentElement.getAttribute("data-pl")||"a";
-var n={a:"Star",b:"Wheel",c:"Moon",d:"Shooting star",e:"Ink line"};
-var d=document.createElement("div");d.className="plopt";d.innerHTML='<span>Intro</span>'+Object.keys(n).map(function(k){return '<a href="index.html?pl='+k+'"'+(k===cur?' aria-current="true"':'')+' title="'+n[k]+'">'+k.toUpperCase()+'</a>'}).join("");document.body.append(d);})();
+
