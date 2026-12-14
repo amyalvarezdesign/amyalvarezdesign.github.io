@@ -1762,10 +1762,6 @@ nav .me .melogo{height:38px;width:auto;display:block}
 .rough{filter:none!important}
 .disp,.disp *{filter:none!important;text-shadow:none!important}
 .ptitle h1,.ab-title,.amini h2,.ctitle h1,.cap h2,.chap17 h2,.contact h2{text-shadow:none!important}
-html,body{cursor:auto!important}
-a,button,[role=button],label,summary,.ccard,.cf,[data-book] .leaf{cursor:pointer!important}
-.zoom{cursor:zoom-in!important}
-.gcur,.stardust,canvas.dust{display:none!important}
 .disp{font-weight:600}
 
 /* hero: name rises in, then the line and buttons */
@@ -1857,3 +1853,36 @@ button.cst,.cst{position:relative!important;top:auto!important}
 @media (max-width:900px){.ab-grid .steps,.ab-grid .ab-card{grid-column:1/-1!important}.ab-card.steps ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:520px){.ab-card.steps ol{grid-template-columns:minmax(0,1fr)}}
 .cst-peek,.cst-info::before,.cst-info::after{display:none!important}
+
+/* v17.1: personality back. The moon wheel turns behind the hero name (no zoom), shooting stars, fairy ring, glow cursor, stardust. */
+.hero17 .shoot-sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.h17{position:relative;z-index:2}
+.h17-wheel{position:absolute;z-index:1;right:max(-4vw,-60px);top:50%;width:min(88vh,58vw);aspect-ratio:1;translate:0 -50%;pointer-events:auto;animation:h17wheel 1.8s .2s cubic-bezier(.2,.7,.2,1) both}
+.h17-wheel .zoe{width:100%;height:100%;border-radius:50%;box-shadow:0 50px 90px -20px rgba(0,0,0,.6)}
+.h17-wheel .zdisc canvas{width:100%;height:100%;display:block}
+@keyframes h17wheel{from{opacity:0;transform:scale(.9) rotate(-20deg)}to{opacity:1;transform:none}}
+.h17-name{text-shadow:none}
+@media (max-width:760px){.hero17{min-height:92svh}.h17-wheel{width:118vw;right:-42vw;top:34%;opacity:.55}}
+@media (prefers-reduced-motion:reduce){.h17-wheel{animation:none}}
+.ring-go{margin-top:18px;min-height:50px;padding:12px 26px;font-size:16px;background:#EEEDF3;color:#12151f!important;border-color:#EEEDF3}
+/* v17.2: intro screen (preloader) on the first page of a visit: the star draws itself, the name rises, then the night lifts away */
+.intro{display:none}
+html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse 70% 60% at 50% 45%,#1b2234 0%,#0c0e15 75%);color:#F2F1F6;animation:introOut .9s 2.3s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+.intro-in{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px)}
+.intro-star{width:clamp(54px,7vw,96px);height:auto;fill:none;stroke:#F2F1F6;stroke-width:12;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:introDraw 1.3s .15s cubic-bezier(.45,0,.2,1) forwards;filter:drop-shadow(0 0 14px rgba(210,220,255,.35))}
+.intro-name{font:italic 600 clamp(46px,8vw,120px)/.9 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em}
+.intro-name .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.intro-name .ln>span{display:inline-block;transform:translateY(110%);animation:h17up 1s cubic-bezier(.2,.75,.15,1) forwards}
+.intro-name .ln:nth-child(1)>span{animation-delay:.55s}
+.intro-name .ln:nth-child(2)>span{animation-delay:.7s;padding-left:.45em}
+@keyframes introDraw{to{stroke-dashoffset:0}}
+@keyframes introOut{to{transform:translateY(-100%);visibility:hidden}}
+html.intro-on .h17-name .ln>span{animation-delay:2.75s}
+html.intro-on .h17-name .ln:nth-child(2)>span{animation-delay:2.9s}
+html.intro-on .h17-role{animation-delay:3.2s}
+html.intro-on .h17-btns{animation-delay:3.35s}
+html.intro-on .h17-wheel{animation-delay:2.6s}
+/* project title text is light on the dark page */
+.ptitle .back,.ptitle .pmeta,.ptitle .pmeta span{color:#C9CEDC!important;text-shadow:none!important}
+.ptitle .back:hover{color:#fff!important}
+html.intro-on .intro{z-index:2147483000}
