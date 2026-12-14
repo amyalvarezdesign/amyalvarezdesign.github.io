@@ -2004,3 +2004,13 @@ html.pt-in body::after{display:none!important}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 nav[aria-label="Main"]{view-transition-name:mainnav}
+/* v17.8 intro: "Amy" first, then "Alvarez" right after (one wordmark image, split at the word gap) */
+.intro-name{position:relative}
+.intro-name .wm-a{clip-path:inset(0 60.7% 0 0)}
+.intro-name .wm-b{position:absolute;left:0;top:0;clip-path:inset(0 0 0 39.3%);animation-delay:1.15s}
+html.intro-on .preload{animation:introFade .9s 2.4s cubic-bezier(.65,0,.35,1) forwards}
+html.intro-on .preload .intro-in{animation:introLift .9s 2.4s cubic-bezier(.65,0,.35,1) forwards}
+html.intro-on .h17-wheel{animation-delay:2.85s}
+html.intro-on .h17-wm img{animation-delay:3.1s}
+html.intro-on .h17-role{animation-delay:3.4s}
+html.intro-on .h17-btns{animation-delay:3.55s}
