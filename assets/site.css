@@ -1866,8 +1866,8 @@ button.cst,.cst{position:relative!important;top:auto!important}
 @media (prefers-reduced-motion:reduce){.h17-wheel{animation:none}}
 .ring-go{margin-top:18px;min-height:50px;padding:12px 26px;font-size:16px;background:#EEEDF3;color:#12151f!important;border-color:#EEEDF3}
 /* v17.2: intro screen (preloader) on the first page of a visit: the star draws itself, the name rises, then the night lifts away */
-.intro{display:none}
-html.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse 70% 60% at 50% 45%,#1b2234 0%,#0c0e15 75%);color:#F2F1F6;animation:introOut .9s 2.3s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+.preload{display:none}
+html.intro-on .preload{display:grid;place-items:center;position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse 70% 60% at 50% 45%,#1b2234 0%,#0c0e15 75%);color:#F2F1F6;animation:introOut .9s 2.3s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
 .intro-in{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px)}
 .intro-star{width:clamp(54px,7vw,96px);height:auto;fill:none;stroke:#F2F1F6;stroke-width:12;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:introDraw 1.3s .15s cubic-bezier(.45,0,.2,1) forwards;filter:drop-shadow(0 0 14px rgba(210,220,255,.35))}
 .intro-name{font:italic 600 clamp(46px,8vw,120px)/.9 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em}
@@ -1885,4 +1885,4 @@ html.intro-on .h17-wheel{animation-delay:2.6s}
 /* project title text is light on the dark page */
 .ptitle .back,.ptitle .pmeta,.ptitle .pmeta span{color:#C9CEDC!important;text-shadow:none!important}
 .ptitle .back:hover{color:#fff!important}
-html.intro-on .intro{z-index:2147483000}
+html.intro-on .preload{z-index:2147483000}
