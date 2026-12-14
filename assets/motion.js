@@ -191,12 +191,8 @@ document.querySelectorAll("h1 .rough,h2.disp .rough,h2.disp.rough,.dcard h2,.ab-
       and lifts when the next page arrives. */
 /* v16: a soft dusk fade instead of a full sheet: the page dims into the night and the next one surfaces out of it */
 const cur=document.createElement("div");cur.className="curtain soft";cur.setAttribute("aria-hidden","true");document.body.append(cur);
-if(H.classList.contains("pt-in")){g.set(cur,{opacity:1});H.classList.remove("pt-in");g.to(cur,{opacity:0,duration:.7,ease:"power2.out",delay:.05})}else g.set(cur,{opacity:0});
-document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;
- const href=a.getAttribute("href");if(!href||href.startsWith("#")||/^(https?:|mailto:|tel:)/.test(href)||!/\.html/.test(href))return;
- if(href.split("#")[0]===location.pathname.split("/").pop())return;
- e.preventDefault();try{sessionStorage.setItem("pt","1")}catch(_){}
- g.to(cur,{opacity:1,duration:.38,ease:"power1.in",onComplete:()=>location.href=a.href})});
+H.classList.remove("pt-in");g.set(cur,{opacity:0});
+/* v17.7: no dark curtain between pages any more (Amy saw a dark blank screen) */
 addEventListener("pageshow",e=>{if(e.persisted)g.set(cur,{opacity:0})});
 })();
 

@@ -1998,3 +1998,9 @@ html.intro-on .h17-wheel{animation-delay:2.6s}
 html.intro-on .h17-wm img{animation-delay:2.85s}
 html.intro-on .h17-role{animation-delay:3.15s}
 html.intro-on .h17-btns{animation-delay:3.3s}
+/* v17.7: pages change without a dark blank screen. Browsers that support it crossfade softly; the menu bar stays put */
+html.pt-in body::after{display:none!important}
+.curtain,.curtain.soft{display:none!important}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+nav[aria-label="Main"]{view-transition-name:mainnav}
