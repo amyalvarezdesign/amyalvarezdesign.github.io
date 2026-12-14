@@ -1986,3 +1986,15 @@ html.intro-on .h17-wheel{animation-delay:2.35s}
 html.intro-on .h17-wm img{animation-delay:2.6s}
 html.intro-on .h17-role{animation-delay:2.9s}
 html.intro-on .h17-btns{animation-delay:3.05s}
+/* v17.6 intro A: the hand-drawn star draws stroke by stroke, each line drawn all the way at an even pace */
+.intro-draw{width:clamp(54px,7vw,96px);height:auto;fill:none;stroke:#F2F1F6;stroke-width:12;stroke-linecap:round;filter:drop-shadow(0 0 12px rgba(210,220,255,.35));overflow:visible}
+.intro-draw path{stroke-dasharray:1 1;stroke-dashoffset:1;animation:plDraw .5s cubic-bezier(.45,.05,.55,.95) forwards;animation-delay:calc(.1s + var(--i) * .17s)}
+@keyframes plDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.intro-draw path{stroke-dashoffset:0;animation:none}}
+.intro-name img{animation:introWm 1s .8s cubic-bezier(.25,.8,.25,1) forwards}
+html.intro-on .preload{animation:introFade .9s 2.15s cubic-bezier(.65,0,.35,1) forwards}
+html.intro-on .preload .intro-in{animation:introLift .9s 2.15s cubic-bezier(.65,0,.35,1) forwards}
+html.intro-on .h17-wheel{animation-delay:2.6s}
+html.intro-on .h17-wm img{animation-delay:2.85s}
+html.intro-on .h17-role{animation-delay:3.15s}
+html.intro-on .h17-btns{animation-delay:3.3s}
