@@ -2019,3 +2019,10 @@ html.intro-on .h17-btns{animation-delay:3.55s}
 .ab-exp .job:nth-child(2){background-position:0 0,0 40%!important}
 .ab-exp .job:nth-child(3){background-position:0 0,0 80%!important}
 .ab-exp .job:nth-child(4){background-position:0 0,0 100%!important}
+/* v17.10: the intro holds 0.4s less after "Alvarez" */
+html.intro-on .preload{animation:introFade .9s 2s cubic-bezier(.65,0,.35,1) forwards}
+html.intro-on .preload .intro-in{animation:introLift .9s 2s cubic-bezier(.65,0,.35,1) forwards}
+html.intro-on .h17-wheel{animation-delay:2.45s}
+html.intro-on .h17-wm img{animation-delay:2.7s}
+html.intro-on .h17-role{animation-delay:3s}
+html.intro-on .h17-btns{animation-delay:3.15s}
